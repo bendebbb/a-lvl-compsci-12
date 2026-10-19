@@ -1,5 +1,5 @@
 # Incomplete code
-# for a Vending Machine
+# For a Vending Machine
 # Full code with Matthew
 # Checks in seperate check function
 # Replace <print()> with <typewriter()>
