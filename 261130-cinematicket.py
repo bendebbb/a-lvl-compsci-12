@@ -23,11 +23,10 @@ def display(allseats: dict) -> str:
         if currentrow != seat[0]:
             shown += '\n'
             currentrow = chr(ord(currentrow) +1)
-        match allseats[seat]:
-            case 0:
-                shown += f'{seat.ljust(3)}'
-            case 1:
-                shown += 'xxx'
+        if allseats[seat] == 0:
+            shown += f'{seat.ljust(3)}'
+        elif allseats[seat] == 1:
+            shown += 'xxx'
     return shown
 
 seatdict = genseatdict()

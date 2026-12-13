@@ -1,20 +1,30 @@
 from collections import Counter
 
-c, dist = 0, 0
-ctot = 'roygbv'
+CYCLE = "roygbv"
+
+
+def step_distance(current_color: str, target_color: str) -> int:
+    start = CYCLE.index(current_color)
+    for step in range(1, len(CYCLE) + 1):
+        if CYCLE[(start + step) % len(CYCLE)] == target_color:
+            return step
+    return 0
+
 with open("adventofcode/2026/02.txt") as f:
-    unpcode = list(f.read())
+    program = f.read()
 
-bydis = ctot[0] + ctot[:0:-1]
-prog = unpcode[0]
-waypc = Counter(prog)
-code = ''.join(col * ctot[col] for col in bydis)
+counts = Counter(program)
+pos = "r"
+total = 0
 
-for i in code:
-    cur = ctot.index(i)
-    dcur  = (cur - c) %6
-    if dcur == 0:
-        dcur = 6
-    dist += dcur
-    c = cur
-print(dist)
+for _ in range(len(program)):
+    best_color = max(
+        (c for c, n in counts.items() if n > 0),
+        key=lambda c: step_distance(pos, c),
+        )
+    total += step_distance(pos, best_color)
+    counts[best_color] -= 1
+    pos = best_color
+
+print(total)
+
