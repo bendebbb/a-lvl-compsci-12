@@ -25,8 +25,8 @@ def storeRequests(path: str):
     requested_p = input("Enter the child's requested present: ")
     country = input("Enter the childs nationality: ")
     with open(path, 'a') as f:
-        f.write(f'{name}, {age}, {requested_p}, {country}, requested\n') #writing each request from the elf into a file
-        print("request has been successfully saved")
+        f.write(f'{name.lower()}, {age}, {requested_p.lower()}, {country.lower()}, requested\n') #writing each request from the elf into a file
+        printSlow("Request has been successfully saved.")
 #   Test by inputting values in called function, should write to file path given in expected format
 #recordRequests('santas/presents.txt')
         
@@ -56,14 +56,17 @@ def displayRequests(path: str):
 #displayRequests('santas/presents.txt')
 
 def searchForChild(path:str, useCase: int=0):
+    '''searches for presents by child name given'''
     if stat(path).st_size == 0:
         return 0
-    SearchForName = input("Enter the name of the child: ")
+    SearchForName = input("Enter the name of the child: ").lower()
     with open(path) as f:
         presents = f.read().splitlines()
+    if SearchForName not in [present.split(',')[0] for present in presents]:
+        return 1
+    count = 0
     for present in presents:
         present = present.split(',')
-        count = 0
         if present[0] == SearchForName:
             count += 1
             printSlow(f'{count}. {present[2]} - {present[4]}\n')
@@ -86,6 +89,7 @@ def searchForChild(path:str, useCase: int=0):
             return present[2]
 
 def updateStatus(path: str):
+    '''updates the status of a present in the file'''
     selectedPresent = searchForChild(path, 1)
     if selectedPresent == 0:
         printSlow('Error 0!\n')
@@ -95,7 +99,7 @@ def updateStatus(path: str):
         printSlow('Error 1!\n')
         print('Entered name yields no results')
         return
-    print('Select new status:')
+    print('\nSelect new status:')
     printSlow('1. Manufactured\n')
     printSlow('2. Ready For Delivery\n')
     while True:
@@ -106,18 +110,20 @@ def updateStatus(path: str):
                 break
             print('Input the number of a valid selection!')
     match selection:
-        case 1: statusNew = 'manufactured'
-        case 2: statusNew = 'ready for delivery'
+        case 1: 
+            statusNew = 'manufactured'
+        case 2: 
+            statusNew = 'ready for delivery'
     with open(path) as g:
         currentContents = g.read().splitlines()
     with open(path, 'w') as f:
         for line in currentContents:
             line = line.split(',')
             name, age, requested_p, country, status = line
-            if line[2] == selectedPresent:
-                f.write(f'{name}, {age}, {requested_p}, {country},{statusNew}')
+            if requested_p == selectedPresent:
+                f.write(f'{name}, {age}, {requested_p}, {country},{statusNew}\n')
             else:
-                f.write(f'{name}, {age}, {requested_p}, {country}, {status}')
+                f.write(f'{name}, {age}, {requested_p}, {country}, {status}\n')
 
 def mainMenu():
     '''Calls functions based on user input'''
@@ -126,7 +132,7 @@ def mainMenu():
     pathMain = 'santas/presents.txt'
     print('Welcome to Santa\'s workshop!\nType 0 to list all supported commands')
     while True:
-        userInput = input('Enter command number: ')
+        userInput = input('\nEnter command number: ')
         match userInput:
             case '0':
                 printSlow('0: lists all supported commands\n')
@@ -134,9 +140,7 @@ def mainMenu():
                 printSlow('2: View all present requests\n')
                 printSlow('3: Search for a child\'s requested presents\n')
                 printSlow('4: Update a present\'s status\n')
-                printSlow('5: Generate Santa\'s delivery list\n')
-                printSlow('6: View workshop statistics\n')
-                printSlow('7: Exit\n')
+                printSlow('5: Exit\n')
             case '1':
                 storeRequests(pathMain)
             case '2':
@@ -154,7 +158,7 @@ def mainMenu():
                     print('Entered name yields no results')
             case '4':
                 updateStatus(pathMain)
-            case '7':
+            case '5':
                 break
             case _:
                 print('Please enter a valid, supported command!')
