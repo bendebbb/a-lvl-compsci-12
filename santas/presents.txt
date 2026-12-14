@@ -1,2 +1,2 @@
-eddy, 12, lots of legos, brit, requested
-eddy, 12, money, brit, requested
+eddy, 12, lego, brit, requested
+eddy, 12, 100 didgereedoos, brit, requested

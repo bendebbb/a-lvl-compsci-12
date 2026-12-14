@@ -61,8 +61,6 @@ def searchForChild(path:str, useCase: int=0):
     SearchForName = input("Enter the name of the child: ")
     with open(path) as f:
         presents = f.read().splitlines()
-    if SearchForName not in presents:
-        return 1
     for present in presents:
         present = present.split(',')
         count = 0
@@ -155,7 +153,7 @@ def mainMenu():
                     printSlow('Error 1!\n')
                     print('Entered name yields no results')
             case '4':
-                updateStatus()
+                updateStatus(pathMain)
             case '7':
                 break
             case _:
