@@ -38,7 +38,8 @@ with open("adventofcode/2026/11.txt") as f:
 print(runProgram(2026, lines))
 
 count = 0
-for x in range(-20000000, 20000000):
+for x in list(range(-30000000, -12000000)) + list(range(20000000, 30000000)):
     if runProgram(x, lines) == 2026:
+        print(x)
         count += 1
 print(count)
