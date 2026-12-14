@@ -1,14 +1,16 @@
+from time import time
+
 def roll(shots, brains, player, active):
     rolls = grabroll()
-        shots += rolls[0]
-        brains += rolls[1]
-        if shots >= 3:
-            typewriter(f"You have {shots} shots! All your brains are lost...")
-            brains = 0
-            typewriter(f"Player {player}'s turn has ended!")
-            active = False
-            return brains
-        time.sleep(1)
+    shots += rolls[0]
+    brains += rolls[1]
+    if shots >= 3:
+        typewriter(f"You have {shots} shots! All your brains are lost...")
+        brains = 0
+        typewriter(f"Player {player}'s turn has ended!")
+        active = False
+        return brains
+    time.sleep(1)
 
 def turn(player):
     import time
